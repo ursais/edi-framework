@@ -137,7 +137,7 @@ class EDIBackend(models.Model):
                 output = output.encode(encoding, errors=encoding_error_handler)
             exchange_record.update(
                 {
-                    "exchange_file": base64.b64encode(output),
+                    "exchange_file": base64.b64encode(output).decode("ascii"),
                     "edi_exchange_state": "output_pending",
                 }
             )

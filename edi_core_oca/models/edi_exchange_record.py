@@ -9,7 +9,8 @@ from collections import defaultdict
 
 from odoo import Command, api, exceptions, fields, models
 from odoo.exceptions import AccessError
-from odoo.tools import Query, split_every
+from odoo.orm.query import Query
+from odoo.tools import split_every
 
 from ..utils import get_checksum
 
@@ -329,7 +330,7 @@ class EDIExchangeRecord(models.Model):
         self.ensure_one()
         if not isinstance(output_string, bytes):
             output_string = bytes(output_string, encoding)
-        self[field_name] = base64.b64encode(output_string)
+        self[field_name] = base64.b64encode(output_string).decode("ascii")
 
     def _get_file_content(
         self, field_name="exchange_file", binary=True, as_bytes=False
@@ -341,7 +342,8 @@ class EDIExchangeRecord(models.Model):
         if not self[field_name]:
             return ""
         if binary:
-            res = base64.b64decode(self[field_name])
+            raw = self[field_name]
+            res = raw.content if hasattr(raw, "content") else base64.b64decode(raw)
             return (
                 res.decode(encoding, errors=decoding_error_handler)
                 if not as_bytes

@@ -13,7 +13,7 @@
     "website": "https://github.com/OCA/edi-framework",
     "depends": ["edi_core_oca"],
     "data": [
-        "security/ir_model_access.xml",
+        "security/ir.access.csv",
         "views/edi_exchange_template_output_views.xml",
         "views/edi_exchange_type_views.xml",
     ],

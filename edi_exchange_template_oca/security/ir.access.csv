@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+edi_exchange_template_output_manager,edi_exchange_template_output manager,edi.exchange.template.output,base_edi.group_edi_manager,crud,
+edi_exchange_template_output_user,edi_exchange_template_output user,edi.exchange.template.output,base.group_user,r,
